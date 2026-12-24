@@ -5,7 +5,6 @@
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SERVER_DIR="$(dirname "$SCRIPT_DIR")"
 
-# Source shared utilities
 source "$SERVER_DIR/lib/shared.sh"
 
 # Source optional lib modules

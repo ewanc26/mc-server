@@ -10,7 +10,6 @@ fi
 INHIBIT_PID_FILE="$TEMP_DIR/.mc_inhibit.pid"
 XSET_PID_FILE="$TEMP_DIR/.mc_xset.pid"
 
-# Color output
 RED='\033[0;31m'
 GREEN='\033[0;32m'
 YELLOW='\033[1;33m'
@@ -88,7 +87,6 @@ mc_status() {
     
     echo -e "\n${YELLOW}=== Sleep Prevention Status ===${NC}"
     
-    # Check systemd inhibitor
     if [ -f "$INHIBIT_PID_FILE" ]; then
         INHIBIT_PID=$(cat "$INHIBIT_PID_FILE")
         if ps -p "$INHIBIT_PID" > /dev/null 2>&1; then
@@ -101,7 +99,6 @@ mc_status() {
         echo -e "${RED}Systemd sleep inhibitor is INACTIVE${NC}"
     fi
     
-    # Check xset loop
     if [ -f "$XSET_PID_FILE" ]; then
         XSET_PID=$(cat "$XSET_PID_FILE")
         if ps -p "$XSET_PID" > /dev/null 2>&1; then
@@ -148,7 +145,6 @@ mc_cleanup() {
     echo -e "${GREEN}Cleanup complete${NC}"
 }
 
-# Check if server directory exists
 if [ ! -d "$SERVER_DIR" ]; then
     echo -e "${RED}Error: Server directory '$SERVER_DIR' does not exist!${NC}"
     echo -e "${YELLOW}Please update the SERVER_DIR variable in this script.${NC}"
