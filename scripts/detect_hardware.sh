@@ -5,7 +5,6 @@
 
 set -e
 
-# Colors
 GREEN='\033[0;32m'
 BLUE='\033[0;34m'
 YELLOW='\033[1;33m'
@@ -17,7 +16,6 @@ print_success() { echo -e "${GREEN}[SUCCESS]${NC} $1"; }
 print_warning() { echo -e "${YELLOW}[WARNING]${NC} $1"; }
 print_error() { echo -e "${RED}[ERROR]${NC} $1"; }
 
-# Detect operating system
 detect_os() {
     if [[ "$OSTYPE" == "darwin"* ]]; then
         echo "macos"
@@ -28,7 +26,6 @@ detect_os() {
     fi
 }
 
-# Get total system RAM in MB
 get_total_ram() {
     local os=$(detect_os)
     
@@ -45,7 +42,6 @@ get_total_ram() {
     fi
 }
 
-# Get total CPU cores
 get_cpu_cores() {
     local os=$(detect_os)
     
@@ -58,7 +54,6 @@ get_cpu_cores() {
     fi
 }
 
-# Calculate optimal Minecraft memory allocation
 calculate_memory_allocation() {
     local total_ram=$1
     local allocation_percent=${2:-50}  # Default 50% of system RAM
@@ -117,7 +112,6 @@ calculate_container_limit() {
     echo $container_limit
 }
 
-# Calculate optimal CPU allocation
 calculate_cpu_allocation() {
     local total_cores=$1
     
@@ -163,7 +157,6 @@ calculate_max_players() {
     fi
 }
 
-# Calculate view distance based on RAM
 calculate_view_distance() {
     local max_memory=$1
     
@@ -180,7 +173,6 @@ calculate_view_distance() {
     fi
 }
 
-# Calculate simulation distance based on RAM
 calculate_simulation_distance() {
     local max_memory=$1
     
@@ -195,7 +187,6 @@ calculate_simulation_distance() {
     fi
 }
 
-# Determine optimization tier
 determine_optimization_tier() {
     local total_ram=$1
     
@@ -216,7 +207,6 @@ generate_env_file() {
     
     print_info "Detecting hardware specifications..."
     
-    # Get hardware info
     local total_ram=$(get_total_ram)
     local cpu_cores=$(get_cpu_cores)
     local os=$(detect_os)
@@ -351,7 +341,6 @@ EOF
     return 0
 }
 
-# Main execution
 main() {
     echo "========================================"
     echo "  Dynamic Hardware Configuration Tool"
@@ -369,7 +358,6 @@ main() {
     print_info "Generating configuration for: $env_path"
     echo ""
     
-    # Generate .env file
     generate_env_file "$env_path"
     
     echo ""
@@ -380,7 +368,6 @@ main() {
     echo ""
 }
 
-# Run if executed directly
 if [[ "${BASH_SOURCE[0]}" == "${0}" ]]; then
     main "$@"
 fi

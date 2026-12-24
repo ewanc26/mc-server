@@ -25,7 +25,6 @@ ENV_FILE="$(dirname "$0")/../.env"
 
 echo -e "${GREEN}[AUTO-CONFIG]${NC} Configuring for Minecraft version: ${MC_VERSION}"
 
-# Function to compare version numbers
 version_ge() {
     # Returns 0 (true) if $1 >= $2
     printf '%s\n%s' "$2" "$1" | sort -V -C

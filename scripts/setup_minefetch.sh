@@ -14,7 +14,6 @@ SYSINFO_DIR="${MC_SYSINFO_DIR:-/Volumes/Storage/Server/MC/sysinfo}"
 MINEFETCH_DIR="${MC_MINEFETCH_DIR:-/Volumes/Storage/Developer/Git/minefetch}"
 SYSINFO_CONFIG="${MC_SYSINFO_CONFIG:-$MINEFETCH_DIR/scripts/fastfetch-config.jsonc}"
 
-# Detect operating system
 detect_os() {
     if [[ "$OSTYPE" == "linux-gnu"* ]]; then
         echo "linux"
@@ -25,7 +24,6 @@ detect_os() {
     fi
 }
 
-# Detect Linux distribution
 detect_linux_distro() {
     if [ -f /etc/os-release ]; then
         . /etc/os-release
@@ -72,7 +70,6 @@ install_fastfetch_yum() {
     fi
 }
 
-# Start the sysinfo watcher
 start_watcher() {
     local script_dir
     script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -150,7 +147,6 @@ fastfetch --config "$SYSINFO_CONFIG" --format json > "$SYSINFO_DIR/host.json.tmp
 mv "$SYSINFO_DIR/host.json.tmp" "$SYSINFO_DIR/host.json"
 echo "Written to $SYSINFO_DIR/host.json"
 
-# Start watcher
 start_watcher
 
 echo ""

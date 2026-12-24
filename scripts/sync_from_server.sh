@@ -22,7 +22,7 @@ ENV_FILE="$REPO_ROOT/.env"
 COMPOSE_FILE="$REPO_ROOT/compose.yml"
 MANIFEST_FILE="$REPO_ROOT/sync-manifest.json"
 
-# ── Colour palette (matches auto_configure.sh) ───────────────────────────────
+# Colour palette (matches auto_configure.sh)
 RED='\033[0;31m'
 GREEN='\033[0;32m'
 YELLOW='\033[1;33m'
@@ -35,7 +35,6 @@ warn()    { echo -e "${YELLOW}[WARN]${NC}  $*" >&2; }
 err()     { echo -e "${RED}[ERROR]${NC} $*" >&2; }
 section() { echo -e "\n${BOLD}${CYAN}── $* ──${NC}"; }
 
-# ── Defaults ─────────────────────────────────────────────────────────────────
 DO_COMMIT=false
 DO_DRY_RUN=false
 DO_BANS=false
@@ -44,7 +43,6 @@ REMOTE_HOST=""
 REMOTE_PATH=""
 TMPDIR_REMOTE=""
 
-# ── Argument parsing ──────────────────────────────────────────────────────────
 usage() {
   cat <<EOF
 Usage: $(basename "$0") [options]
@@ -74,7 +72,6 @@ while [[ $# -gt 0 ]]; do
   shift
 done
 
-# ── Dependency check ──────────────────────────────────────────────────────────
 check_dep() {
   if ! command -v "$1" &>/dev/null; then
     err "'$1' not found — install it and try again."
@@ -86,14 +83,12 @@ check_dep jq
 check_dep python3
 [[ -n "$REMOTE_HOST" ]] && check_dep scp
 
-# ── Resolve data dir ──────────────────────────────────────────────────────────
 DATA_DIR=""
 if [[ -f "$ENV_FILE" ]]; then
   DATA_DIR="$(grep -E '^MC_DATA_DIR=' "$ENV_FILE" | cut -d= -f2- | tr -d '"' || true)"
 fi
 DATA_DIR="${DATA_DIR:-/Volumes/Storage/Server/MC/data}"
 
-# ── Remote: pull JSON via scp ─────────────────────────────────────────────────
 if [[ -n "$REMOTE_HOST" ]]; then
   REMOTE_PATH="${REMOTE_PATH:-$DATA_DIR}"
   TMPDIR_REMOTE="$(mktemp -d)"
@@ -114,8 +109,6 @@ if [[ -n "$REMOTE_HOST" ]]; then
 
   DATA_DIR="$TMPDIR_REMOTE"
 fi
-
-# ── Helpers: extract & display ────────────────────────────────────────────────
 
 # Returns a comma-separated UUID string from a JSON array with .uuid fields
 extract_uuids() {
@@ -155,8 +148,6 @@ validate_uuids() {
     fi
   done
 }
-
-# ── File update helpers ───────────────────────────────────────────────────────
 
 # Portable .env key=value update (Python avoids macOS/GNU sed -i divergence)
 update_env_var() {
@@ -238,7 +229,7 @@ else:
 PYEOF
 }
 
-# ── Sync a UUID-based list (whitelist, ops, banned-players) ──────────────────
+# Sync a UUID-based list (whitelist, ops, banned-players)
 sync_uuid_list() {
   local label="$1"     # display name
   local env_key="$2"   # e.g. MC_WHITELIST
@@ -280,7 +271,7 @@ sync_uuid_list() {
   update_compose_default "$env_key" "$uuids"
 }
 
-# ── Sync ip_list (banned-ips) ─────────────────────────────────────────────────
+# Sync ip_list (banned-ips)
 sync_ip_list() {
   local label="$1"     # display name
   local env_key="$2"   # e.g. MC_BANNED_IPS
@@ -320,7 +311,6 @@ sync_ip_list() {
   update_compose_default "$env_key" "$ips"
 }
 
-# ── Main ──────────────────────────────────────────────────────────────────────
 $DO_DRY_RUN && echo -e "\n${YELLOW}${BOLD}[DRY RUN]${NC} No files will be modified.\n"
 
 echo -e "${BOLD}Data dir:${NC} $DATA_DIR"
@@ -344,8 +334,6 @@ while read -r entry; do
   fi
 done < <(jq -c '.[]' "$MANIFEST_FILE")
 
-
-# ── Optional git commit ───────────────────────────────────────────────────────
 if $DO_COMMIT && ! $DO_DRY_RUN; then
   section "Git"
   cd "$REPO_ROOT"
